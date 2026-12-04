@@ -12,8 +12,7 @@
 // How it ties in:
 //   - Created by chooseExercise() in main.cpp (Squat) and by
 //     ExerciseLibrary::createExercise() for rows whose type is "compound".
-//   - Used through Exercise* pointers, so logSets() and the summaries call
-//     these functions without knowing it's a CompoundExercise (polymorphism).
+//   - Used through Exercise* pointers
 // ---------------------------------------------------------------------------
 class CompoundExercise : public Exercise {
 public:

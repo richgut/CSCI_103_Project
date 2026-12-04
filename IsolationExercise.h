@@ -20,8 +20,6 @@ public:
     // Constructor: passes the name and muscles on to Exercise.
     IsolationExercise(const std::string& name, const std::vector<std::string>& muscles);
 
-    // "override" makes the compiler check that these really match a virtual
-    // function in Exercise, so a typo in the signature becomes an error.
     // getType(): "isolation". suggestedRest(): two thirds of the goal's rest,
     // at least 30s. warmupTip(): advice to do one light set.
     std::string getType() const override;

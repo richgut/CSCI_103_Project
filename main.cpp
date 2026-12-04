@@ -20,8 +20,8 @@
 using namespace std;
 
 // readNumber(): asks with "prompt" until the user types a number between low
-// and high (inclusive), and stores it in "value". Returns false only if input
-// ends (e.g. Ctrl-D), so callers can stop cleanly.
+// and high, and stores it in "value". Returns false only if input
+// end, so callers can stop cleanly.
 // It's a template, so the same code works for int (menu choices, reps, RIR)
 // and double (bodyweight, weight lifted). Used by every menu in this file.
 // Menu choices are integers, but weights can include a decimal point.

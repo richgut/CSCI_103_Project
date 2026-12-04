@@ -4,8 +4,7 @@
 #include <iostream>
 #include <string>
 
-// Forward declaration: User only stores a Goal* pointer, so the full Goal.h
-// is only needed in User.cpp.
+
 class Goal;
 
 // ---------------------------------------------------------------------------

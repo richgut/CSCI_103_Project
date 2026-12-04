@@ -4,8 +4,6 @@
 #include <iostream>
 #include <string>
 
-// CHANGED: removed "using namespace std;" from this header. A using-directive
-// in a header leaks into every file that includes it, so headers write std::.
 
 // One logged set: reps, weight, and reps in reserve (RIR).
 // RIR = how many more reps you could have done before failure (0 = to failure).

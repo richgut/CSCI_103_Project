@@ -6,13 +6,9 @@
 #include <vector>
 #include "Set.h"
 
-// CHANGED: removed "using namespace std;" (headers write std:: instead) and
-// the unused #include <iomanip>.
+class Goal;
 
-class Goal;  // Goal is only used by reference here, so this is enough
-
-// Abstract base class: it has pure virtual functions (= 0), so you can't create
-// an Exercise directly, only a CompoundExercise or IsolationExercise.
+// Abstract base class: it has pure virtual functions (= 0)
 // Holds what every exercise has in common: the name, the muscles worked, and
 // the Sets logged.
 // ---------------------------------------------------------------------------
@@ -33,8 +29,8 @@ class Goal;  // Goal is only used by reference here, so this is enough
 // ---------------------------------------------------------------------------
 class Exercise {
 public:
-    // Constructor: stores the name and muscle list. Never called directly
-    // (Exercise is abstract); the CompoundExercise and IsolationExercise
+    // Constructor: stores the name and muscle list.
+    // the CompoundExercise and IsolationExercise
     // constructors call it.
     Exercise(const std::string& name, const std::vector<std::string>& muscles);
 
@@ -43,8 +39,7 @@ public:
     virtual ~Exercise();
 
     // CHANGED: these getters return a const reference instead of a copy.
-    // That avoids copying the whole string/vector each call, and "const" means
-    // the caller can read it but can't change it.
+    //
     // getName(): used by logSets() and both summaries.
     // getMuscles(): used by the summary in main.cpp to count sets per muscle.
     const std::string& getName() const;
@@ -62,8 +57,7 @@ public:
     // workout summary in main.cpp.
     double totalVolume() const;
 
-    // Pure virtual: each subclass MUST override these. This is where the
-    // subclasses behave differently (polymorphism).
+    // Pure virtual: each subclass MUST override these.
     // getType(): called by logSets(), printSummary(), and the summary in main.cpp.
     // suggestedRest(): called by logSets() after each set; uses Goal::restSeconds().
     // warmupTip(): called by logSets() before the first set of the exercise.

@@ -5,8 +5,7 @@
 #include <vector>
 #include "Exercise.h"
 
-// CHANGED: removed "using namespace std;" from this header (it leaked into
-// every file that includes it). The header writes std:: instead.
+
 
 // One row of the exercise data file: what an exercise is, before it's created.
 struct ExerciseInfo {
