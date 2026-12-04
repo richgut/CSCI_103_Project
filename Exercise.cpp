@@ -1,6 +1,6 @@
 #include "Exercise.h"
 
-using namespace std;  // fine in a .cpp file: it only affects this file
+using namespace std;
 
 Exercise::Exercise(const string& name, const vector<string>& muscles) : name(name), muscles(muscles) {}
 
