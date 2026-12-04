@@ -1,6 +1,3 @@
-// CHANGED: this code used to be in "ExcerciseLbrary.cpp" (misspelled), which
-// CMakeLists.txt never compiled. It now lives in the correctly named file.
-
 #include "ExerciseLibrary.h"
 // CHANGED: added these two includes. createExercise() creates both kinds of
 // exercise, so it has to see their class definitions or it won't compile.
@@ -14,6 +11,7 @@ using namespace std;
 // Removes spaces, tabs, and Windows "\r" from both ends of a string, so
 // "Bench Press, compound, Chest" reads the same as "Bench Press,compound,Chest".
 // "static" means this helper is only visible inside this file.
+// Used by loadFromFile() below, on each whole line and on each field.
 static string trim(const string& text) {
     size_t first = text.find_first_not_of(" \t\r");
     if (first == string::npos) {
@@ -23,6 +21,9 @@ static string trim(const string& text) {
     return text.substr(first, last - first + 1);
 }
 
+// loadFromFile(): reads the exercise data file into the "exercises" list.
+// Format: name,type,muscle1,muscle2,... (see ExerciseLibrary.h).
+// Returns false and prints the bad line number if anything is wrong.
 bool ExerciseLibrary::loadFromFile(const string& filename) {
     ifstream file(filename);
     if (!file) {
@@ -101,6 +102,8 @@ bool ExerciseLibrary::loadFromFile(const string& filename) {
 
 // NOTE: Matching is case-sensitive ("quads" won't find "Quads"), so the menu
 // must pass the muscle name exactly as it's written in the data file.
+// listByMuscle(): every exercise that works this muscle, e.g. "Quads".
+// Meant for building the exercise menu in main.cpp.
 vector<ExerciseInfo> ExerciseLibrary::listByMuscle(const string& muscle) const {
     vector<ExerciseInfo> matches;
     for (const ExerciseInfo& info : exercises) {
@@ -114,6 +117,8 @@ vector<ExerciseInfo> ExerciseLibrary::listByMuscle(const string& muscle) const {
     return matches;
 }
 
+// findByName(): looks up one exercise by its exact name. Returns a pointer
+// into the vector, or nullptr if not found. Used by createExercise() below.
 const ExerciseInfo* ExerciseLibrary::findByName(const string& name) const {
     for (const ExerciseInfo& info : exercises) {
         if (info.name == name) {
@@ -123,6 +128,8 @@ const ExerciseInfo* ExerciseLibrary::findByName(const string& name) const {
     return nullptr;
 }
 
+// createExercise(): builds the right subclass for this name using "new".
+// The caller owns the result and should pass it to Workout::addExercise().
 Exercise* ExerciseLibrary::createExercise(const string& name) const {
     const ExerciseInfo* info = findByName(name);
     if (info == nullptr) {
