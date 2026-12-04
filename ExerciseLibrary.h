@@ -27,6 +27,14 @@ struct ExerciseInfo {
 //
 // CHANGED: removed the empty constructor and destructor. The compiler
 // provides them automatically, and the vector cleans up after itself.
+// ---------------------------------------------------------------------------
+// class ExerciseLibrary
+// How it ties in:
+//   - Not used by main.cpp yet. chooseExercise() still has a hard-coded menu;
+//     it's meant to be replaced with listByMuscle() + createExercise().
+//   - createExercise() returns a new CompoundExercise or IsolationExercise,
+//     which would then go to Workout::addExercise() like it does now.
+// ---------------------------------------------------------------------------
 class ExerciseLibrary {
 public:
     // Reads the file. Returns false (and keeps the old list) if the file
@@ -48,6 +56,7 @@ public:
     Exercise* createExercise(const std::string& name) const;
 
 private:
+    // Every exercise read from the file. Filled by loadFromFile().
     std::vector<ExerciseInfo> exercises;
 };
 
